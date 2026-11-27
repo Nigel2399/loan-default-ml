@@ -1,0 +1,13 @@
+# Central settings for the project. Change values here, not inside the code.
+
+paths:
+  raw_data: data/raw/loans.csv
+  clean_data: data/processed/loans_clean.csv
+  train_data: data/processed/train.csv
+  test_data: data/processed/test.csv
+
+target: default
+
+split:
+  test_size: 0.2
+  random_state: 42
