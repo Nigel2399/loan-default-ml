@@ -13,6 +13,7 @@ from datetime import datetime
 import joblib
 import pandas as pd
 from scipy.stats import loguniform, randint, uniform
+from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import HistGradientBoostingClassifier
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV, RandomizedSearchCV, StratifiedKFold
@@ -80,17 +81,23 @@ def main():
 
     winner = max(results, key=lambda k: results[k]["best_cv_score"])
     print(f"\nWinner: {winner}")
-
+    
+    # calibrate probabilities so "0.30" really means ~30% chance of default
+    final_model = results[winner]["estimator"]
+    if cfg["model"].get("calibrate", False):
+        final_model = CalibratedClassifierCV(final_model, method="sigmoid", cv=cv).fit(X, y)
+        print("Calibrated probabilities with CalibratedClassifierCV (sigmoid)")
     # save the whole pipeline (preprocessing + model) as ONE file
     model_path = path(cfg["model"]["output_path"])
     model_path.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(results[winner]["estimator"], model_path)
+    joblib.dump(final_model, model_path)
     print(f"Saved model -> {model_path}")
 
     # save a small report so you know later how this model was made
     report = {
         "trained_at": datetime.now().isoformat(timespec="seconds"),
         "winner": winner,
+        "calibrated": cfg["model"].get("calibrate", False),
         "train_rows": len(X),
         "candidates": {k: {kk: vv for kk, vv in v.items() if kk != "estimator"} for k, v in results.items()},
     }

@@ -18,7 +18,7 @@ model:
   cv_folds: 5
   scoring: roc_auc
   n_iter_random_search: 20
-
+  calibrate: true
 reports:
   training_report: reports/training_report.json 
   metrics: reports/metrics.json
