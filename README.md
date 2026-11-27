@@ -45,7 +45,10 @@ loan-default-ml/
 python -m venv .venv
 .venv\Scripts\Activate.ps1          # Windows
 pip install -r requirements.txt
+# Option 1: run everything with one command
+python run_pipeline.py
 
+# Option 2: run each step yourself
 python src/generate_data.py
 python src/clean_data.py
 python -m src.split_data
