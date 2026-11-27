@@ -11,3 +11,13 @@ target: default
 split:
   test_size: 0.2
   random_state: 42
+
+ 
+model:
+  output_path: models/model.joblib
+  cv_folds: 5
+  scoring: roc_auc
+  n_iter_random_search: 20
+
+reports:
+  training_report: reports/training_report.json 
