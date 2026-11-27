@@ -23,3 +23,9 @@ reports:
   training_report: reports/training_report.json 
   metrics: reports/metrics.json
   figures_dir: reports/figures
+
+retrain:
+  new_labelled_data: data/new/batch_drifted_labelled.csv
+  recent_holdout_size: 0.3
+  min_improvement: 0.005
+  max_drop_on_old_test: 0.01
