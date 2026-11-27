@@ -1,5 +1,5 @@
 # Loan Default Prediction — End-to-End scikit-learn Project
-
+![CI](https://github.com/Nigel2399/loan-default-ml/actions/workflows/ci.yml/badge.svg)
 Predicts whether a loan applicant will default, built the way ML teams structure production projects:
 config-driven scripts, a single sklearn Pipeline for preprocessing + model, honest evaluation on a locked test set, and tests.
 
