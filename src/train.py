@@ -21,7 +21,7 @@ from sklearn.pipeline import Pipeline
 
 from src.config import load_config, path
 from src.features import build_preprocessor
-
+from src.registry import save_new_version
 
 def make_pipeline(model) -> Pipeline:
     return Pipeline([("preprocess", build_preprocessor()), ("model", model)])
@@ -87,13 +87,7 @@ def main():
     if cfg["model"].get("calibrate", False):
         final_model = CalibratedClassifierCV(final_model, method="sigmoid", cv=cv).fit(X, y)
         print("Calibrated probabilities with CalibratedClassifierCV (sigmoid)")
-    # save the whole pipeline (preprocessing + model) as ONE file
-    model_path = path(cfg["model"]["output_path"])
-    model_path.parent.mkdir(parents=True, exist_ok=True)
-    joblib.dump(final_model, model_path)
-    print(f"Saved model -> {model_path}")
-
-    # save a small report so you know later how this model was made
+    # report: how this model was made
     report = {
         "trained_at": datetime.now().isoformat(timespec="seconds"),
         "winner": winner,
@@ -104,7 +98,11 @@ def main():
     report_path = path(cfg["reports"]["training_report"])
     report_path.parent.mkdir(parents=True, exist_ok=True)
     report_path.write_text(json.dumps(report, indent=2))
-    print(f"Saved report -> {report_path}")
+
+    # save as a NEW version (old versions are kept) + copy to models/model.joblib
+    version = save_new_version(final_model, report)
+    print(f"Saved model as version {version} -> models/versions/{version}/")
+    print(f"Current model  -> {cfg['model']['output_path']}")
 
 
 if __name__ == "__main__":

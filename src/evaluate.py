@@ -21,7 +21,7 @@ from sklearn.metrics import (ConfusionMatrixDisplay, PrecisionRecallDisplay, Roc
 from sklearn.model_selection import StratifiedKFold, cross_val_predict
 
 from src.config import load_config, path
-
+from src.registry import attach_metrics
 
 def choose_threshold(model, X_train, y_train, cv_folds) -> float:
     """Find the probability cut-off with the best F1, using out-of-fold predictions on TRAIN."""
@@ -85,6 +85,7 @@ def main():
 
     metrics = {"test_rows": len(X_test), "default_threshold": default_05, "tuned_threshold": tuned}
     path(cfg["reports"]["metrics"]).write_text(json.dumps(metrics, indent=2))
+    attach_metrics(metrics)                       # store results with the model version
     save_figures(y_test, proba, threshold, path(cfg["reports"]["figures_dir"]))
     print(f"Saved metrics -> {cfg['reports']['metrics']}")
     print(f"Saved charts  -> {cfg['reports']['figures_dir']}/")
