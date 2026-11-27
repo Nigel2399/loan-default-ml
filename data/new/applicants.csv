@@ -1,0 +1,6 @@
+loan_id,application_date,age,employment_type,employment_years,education,marital_status,home_ownership,city_tier,annual_income,credit_score,num_existing_loans,num_late_payments_2y,loan_purpose,loan_amount,loan_term_months,interest_rate,debt_to_income,has_cosigner
+NEW001,2026-11-20,45,salaried,18,masters,married,own,tier_1,1500000,810,0,0,home_improvement,400000,36,9.5,0.12,True
+NEW002,2026-11-21,26,unemployed,0,high_school,single,rent,tier_3,40000,560,3,4,personal,150000,24,19.8,1.45,False
+NEW003,2026-11-22,34,SELF_EMPLOYED,6,bachelors,single,rent,tier_2,550000,660,2,1,business,600000,48,14.2,0.55,False
+NEW004,2026-11-23,61,retired,,phd,married,,tier_1,700000,,1,0,medical,200000,12,11.0,0.30,True
+NEW005,2026-11-24,39, Salaried ,12,,divorced,mortgage,tier_2,,700,1,2,car,500000,60,13.5,0.40,False
